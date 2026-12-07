@@ -1,0 +1,13 @@
+{
+  "name": "event-sync-service",
+  "version": "1.0.0",
+  "description": "Full Stack Take-Home Assessment: Event Sync & Reconciliation Service",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

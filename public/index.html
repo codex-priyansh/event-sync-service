@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Sync Service — Unified Meetings</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Event Sync Service</h1>
+        <p class="subtitle">Reconciled CRM &amp; Calendar meetings with field-level provenance and conflict detection</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="syncedAt" class="muted"></span>
+        <button id="syncBtn" class="btn btn-primary" type="button">Re-sync Sources</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="summaryGrid" class="summary-grid" aria-label="Reconciliation summary"></section>
+
+    <section class="controls" aria-label="Filters">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search by title, client, company, owner, location, or ID (e.g. CRM-1002)..."
+        aria-label="Search meetings"
+      />
+      <select id="sourceFilter" aria-label="Filter by source">
+        <option value="all">All Sources</option>
+        <option value="matched">Matched (Both)</option>
+        <option value="crm_only">CRM Only</option>
+        <option value="calendar_only">Calendar Only</option>
+      </select>
+      <select id="conflictFilter" aria-label="Filter by conflicts">
+        <option value="all">All Conflict States</option>
+        <option value="true">Has Conflicts</option>
+        <option value="false">No Conflicts</option>
+      </select>
+    </section>
+
+    <section class="workspace">
+      <div class="list-pane">
+        <div class="pane-header">
+          <h2>Unified Meetings</h2>
+          <span id="resultCount" class="muted"></span>
+        </div>
+        <div id="meetingList" class="meeting-list"></div>
+      </div>
+
+      <aside id="detailPane" class="detail-pane" aria-label="Meeting details and provenance">
+        <div class="empty-detail">
+          Select a meeting on the left to inspect field-level provenance, source conflicts, and raw records.
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
